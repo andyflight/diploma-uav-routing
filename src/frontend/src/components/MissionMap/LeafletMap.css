@@ -1,0 +1,191 @@
+.leaflet-map-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.leaflet-map-wrapper .leaflet-container {
+  width: 100%;
+  height: calc(100vh - 160px);
+  min-height: 350px;
+  background-color: #e8e8e0;
+}
+
+/* Coordinates display in bottom-left */
+.leaflet-map-coords {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  color: var(--color-text-secondary);
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* Fit to objects button */
+.leaflet-fit-button {
+  position: absolute;
+  top: 80px;
+  left: 10px;
+  z-index: 1000;
+  width: 30px;
+  height: 30px;
+  border: 2px solid rgba(0,0,0,0.2);
+  border-radius: 4px;
+  background: #fff;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.15);
+}
+
+.leaflet-fit-button:hover {
+  background: #f4f4f4;
+}
+
+/* Context menu overlay */
+.leaflet-map-context-menu {
+  position: absolute;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  min-width: 160px;
+  z-index: 1100;
+  overflow: hidden;
+}
+
+.leaflet-map-context-menu button {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border: none;
+  background: none;
+  text-align: left;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.leaflet-map-context-menu button:hover {
+  background-color: var(--color-primary-light);
+}
+
+.leaflet-map-context-menu button.danger {
+  color: var(--color-danger);
+}
+
+.leaflet-map-context-menu button.danger:hover {
+  background-color: #fdf2f2;
+}
+
+/* Custom marker styles */
+.base-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  font-weight: bold;
+  font-size: 12px;
+  color: #fff;
+  border: 2.5px solid #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  width: 22px;
+  height: 22px;
+}
+
+.base-marker-start {
+  background-color: #2255cc;
+}
+
+.base-marker-end {
+  background-color: #cc2222;
+}
+
+.object-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+}
+
+.object-marker-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2.5px solid #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  flex-shrink: 0;
+}
+
+.object-marker-dot.default {
+  background-color: #2d4430;
+}
+
+.object-marker-dot.discovered {
+  background-color: #2d4430;
+}
+
+.object-marker-dot.undiscovered {
+  background-color: #aaa;
+}
+
+.object-marker-dot.editing {
+  background-color: #ff8800;
+  border-color: #ff4400;
+  box-shadow: 0 0 0 3px rgba(255,68,0,0.3);
+}
+
+.object-marker-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #222;
+  margin-top: -2px;
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+}
+
+.object-marker-label.undiscovered {
+  color: #999;
+}
+
+.object-marker-label.editing {
+  color: #ff4400;
+}
+
+/* Route turn point marker */
+.route-turn-marker {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #c44d00;
+  border: 1.5px solid #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+/* Override Leaflet default tooltip for our styling */
+.leaflet-tooltip.object-tooltip {
+  background-color: rgba(44, 46, 40, 0.92);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.6rem;
+  font-size: 0.75rem;
+  box-shadow: none;
+}
+
+.leaflet-tooltip.object-tooltip::before {
+  display: none;
+}
+
